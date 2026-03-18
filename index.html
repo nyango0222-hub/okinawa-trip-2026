@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌺 沖縄旅行 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ocean: #0B7BB5;
+    --ocean-light: #1A9BD4;
+    --sky: #E0F4FF;
+    --sand: #FFF8EC;
+    --coral: #FF6B6B;
+    --coral-light: #FF8E8E;
+    --sun: #FFB347;
+    --green: #2ECC71;
+    --white: #FFFFFF;
+    --text: #1a2b3c;
+    --text-muted: #5a7a8a;
+    --border: rgba(11,123,181,0.15);
+    --shadow: 0 4px 20px rgba(11,123,181,0.12);
+    --shadow-sm: 0 2px 8px rgba(11,123,181,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: linear-gradient(160deg, #0B7BB5 0%, #1A9BD4 30%, #87CEEB 60%, #E0F4FF 100%);
+    min-height: 100vh;
+    color: var(--text);
+  }
+
+  /* ====== HEADER ====== */
+  .header {
+    background: linear-gradient(135deg, #0B7BB5, #0a5f8a);
+    color: white;
+    padding: 20px 16px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .header h1 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+  .header .subtitle {
+    font-size: 12px;
+    opacity: 0.85;
+    margin-top: 2px;
+    letter-spacing: 0.08em;
+  }
+  .header .wave {
+    font-size: 18px;
+    margin-right: 6px;
+  }
+
+  /* ====== TABS ====== */
+  .tabs {
+    display: flex;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 1;
+    min-width: 72px;
+    padding: 12px 6px 10px;
+    text-align: center;
+    color: rgba(255,255,255,0.75);
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    color: white;
+    border-bottom-color: var(--sun);
+    background: rgba(255,255,255,0.1);
+  }
+  .tab .tab-icon { font-size: 16px; display: block; margin-bottom: 2px; }
+
+  /* ====== MAIN CONTENT ====== */
+  .content {
+    padding: 16px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ====== CARDS ====== */
+  .card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+  .card-header {
+    padding: 14px 16px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  .card-header .icon { font-size: 18px; }
+  .card-header h2 {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ocean);
+  }
+  .card-header .badge {
+    margin-left: auto;
+    font-size: 11px;
+    background: var(--sky);
+    color: var(--ocean);
+    padding: 2px 8px;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+  .card-body { padding: 12px 16px; }
+
+  /* ====== TODAY TODO ====== */
+  .todo-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .todo-item:last-child { border-bottom: none; }
+  .todo-item.checked { opacity: 0.45; }
+  .todo-item.checked .todo-text { text-decoration: line-through; }
+  .todo-checkbox {
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    border: 2px solid var(--ocean-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .todo-item.checked .todo-checkbox {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: white;
+  }
+  .todo-text { font-size: 14px; }
+
+  /* ====== CHECKLIST ====== */
+  .person-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .person-tab {
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    background: white;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .person-tab.active {
+    background: var(--ocean);
+    border-color: var(--ocean);
+    color: white;
+  }
+  .check-list { list-style: none; }
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-item.done { opacity: 0.4; }
+  .check-item.done .check-label { text-decoration: line-through; }
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 11px;
+    transition: all 0.2s;
+  }
+  .check-item.done .check-box {
+    background: var(--green);
+    border-color: var(--green);
+    color: white;
+  }
+  .check-label { font-size: 13px; }
+  .progress-bar-wrap {
+    height: 6px;
+    background: var(--sky);
+    border-radius: 3px;
+    margin: 10px 0 6px;
+    overflow: hidden;
+  }
+  .progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--ocean), var(--ocean-light));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+  .progress-text { font-size: 11px; color: var(--text-muted); text-align: right; margin-bottom: 10px; }
+
+  /* ====== SCHEDULE ====== */
+  .day-nav {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .day-btn {
+    flex: 1;
+    padding: 8px 4px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 2px solid var(--border);
+    background: white;
+    transition: all 0.2s;
+  }
+  .day-btn.active { background: var(--ocean); border-color: var(--ocean); color: white; }
+  .day-btn .day-num { font-size: 15px; font-weight: 700; display: block; }
+  .day-btn .day-label { font-size: 10px; display: block; opacity: 0.8; }
+
+  .timeline { position: relative; padding-left: 20px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--ocean-light), var(--sky));
+    border-radius: 1px;
+  }
+  .timeline-item {
+    position: relative;
+    margin-bottom: 12px;
+    padding: 10px 12px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: var(--shadow-sm);
+    border-left: 3px solid var(--ocean-light);
+  }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -17px;
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ocean);
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px var(--ocean-light);
+  }
+  .timeline-item.highlight { border-left-color: var(--coral); background: #fff8f8; }
+  .timeline-item.highlight::before { background: var(--coral); box-shadow: 0 0 0 2px var(--coral-light); }
+  .time-tag { font-size: 11px; color: var(--ocean); font-weight: 700; margin-bottom: 3px; }
+  .time-desc { font-size: 13px; line-height: 1.5; }
+  .time-note {
+    margin-top: 6px;
+    padding: 6px 8px;
+    background: var(--sky);
+    border-radius: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+  .time-note a { color: var(--ocean); }
+  .important-tag {
+    display: inline-block;
+    background: var(--coral);
+    color: white;
+    font-size: 10px;
+    padding: 1px 6px;
+    border-radius: 4px;
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  /* ====== MEMO ====== */
+  .memo-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .memo-item:last-child { border-bottom: none; }
+  .memo-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .memo-content { font-size: 13px; color: var(--text-muted); line-height: 1.7; }
+  .memo-content a { color: var(--ocean); word-break: break-all; }
+  .info-box {
+    background: var(--sky);
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+  .info-box strong { color: var(--ocean); }
+
+  /* ====== SOUVENIR ====== */
+  .souvenir-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    cursor: pointer;
+  }
+  .souvenir-item:last-child { border-bottom: none; }
+  .souvenir-item.done { opacity: 0.45; }
+  .souvenir-item.done .souvenir-name { text-decoration: line-through; }
+  .souvenir-name { font-size: 14px; flex: 1; }
+
+  /* ====== BUDGET ====== */
+  .budget-summary {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .budget-card {
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+  }
+  .budget-card.paid { background: linear-gradient(135deg, #E8F8F0, #D0F0E0); }
+  .budget-card.planned { background: linear-gradient(135deg, #FFF8E8, #FFE8C0); }
+  .budget-card.total { background: linear-gradient(135deg, #E8F0FF, #D0E0FF); grid-column: 1 / -1; }
+  .budget-card .bc-label { font-size: 11px; color: var(--text-muted); margin-bottom: 4px; }
+  .budget-card .bc-amount { font-size: 18px; font-weight: 700; color: var(--text); }
+  .budget-card.total .bc-amount { font-size: 22px; color: var(--ocean); }
+
+  .budget-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .budget-table th {
+    background: var(--sky);
+    color: var(--ocean);
+    padding: 8px 6px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+  }
+  .budget-table td { padding: 8px 6px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+  .budget-table tr:last-child td { border-bottom: none; }
+  .status-paid { color: var(--green); font-weight: 600; }
+  .status-plan { color: var(--sun); font-weight: 600; }
+
+  .actual-input {
+    width: 90px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 6px;
+    font-size: 12px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafafa;
+    text-align: right;
+  }
+  .actual-input:focus { outline: none; border-color: var(--ocean); background: white; }
+  .actual-input::placeholder { color: #bbb; }
+
+  .save-btn {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: linear-gradient(135deg, var(--ocean), var(--ocean-light));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 4px 12px rgba(11,123,181,0.3);
+  }
+  .save-btn:active { transform: scale(0.98); }
+
+  .saved-notice {
+    text-align: center;
+    font-size: 12px;
+    color: var(--green);
+    margin-top: 8px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .saved-notice.show { opacity: 1; }
+
+  .diff-positive { color: var(--coral); font-size: 11px; }
+  .diff-negative { color: var(--green); font-size: 11px; }
+
+  /* ====== CATEGORY BADGE ====== */
+  .cat-badge {
+    display: inline-block;
+    font-size: 10px;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .cat-交通費 { background: #E8F4FF; color: #0066aa; }
+  .cat-宿泊 { background: #F0E8FF; color: #6600aa; }
+  .cat-レンタカー { background: #E8FFE8; color: #006633; }
+  .cat-アクティビティ { background: #FFF0E8; color: #aa4400; }
+  .cat-飲食 { background: #FFF8E8; color: #aa6600; }
+  .cat-お土産 { background: #FFE8F0; color: #aa0066; }
+  .cat-雑費 { background: #F0F0F0; color: #666; }
+  .cat-ラウンジ { background: #E8FFF8; color: #006666; }
+
+  /* ====== WEATHER / TOP NOTICE ====== */
+  .notice-bar {
+    background: linear-gradient(135deg, #FF6B6B, #FF8E8E);
+    color: white;
+    padding: 10px 16px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ====== PHONE BUTTON ====== */
+  .phone-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    margin-top: 6px;
+    text-decoration: none;
+  }
+
+  /* ====== SECTION TITLE ====== */
+  .section-title {
+    font-family: 'Zen Maru Gothic', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 12px;
+    text-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* bottom padding */
+  .content { padding-bottom: 32px; }
+
+  /* ====== EDIT MODE ====== */
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border);
+  }
+  .add-input {
+    flex: 1;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--text);
+    background: #fafafa;
+  }
+  .add-input:focus { outline: none; border-color: var(--ocean); background: white; }
+  .add-input::placeholder { color: #bbb; }
+  .add-btn {
+    background: var(--ocean);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .add-btn:active { opacity: 0.8; }
+
+  .del-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 0 2px;
+    line-height: 1;
+    flex-shrink: 0;
+    transition: color 0.15s;
+  }
+  .del-btn:hover, .del-btn:active { color: var(--coral); }
+
+  .todo-item .del-btn { display: none; }
+  .todo-item:hover .del-btn { display: block; }
+
+  .check-item .del-btn { display: none; }
+  .check-item:hover .del-btn { display: block; }
+
+  /* inline text edit */
+  .todo-text[contenteditable="true"],
+  .check-label[contenteditable="true"] {
+    outline: none;
+    border-bottom: 1.5px solid var(--ocean-light);
+    min-width: 60px;
+    cursor: text;
+  }
+  .edit-hint {
+    font-size: 10px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1><span class="wave">🌺</span>沖縄旅行 2026</h1>
+  <div class="subtitle">3月19日（木）〜 22日（土）・家族3名</div>
+</div>
+
+<div class="tabs">
+  <div class="tab active" onclick="switchTab('todo')">
+    <span class="tab-icon">✅</span>当日TODO
+  </div>
+  <div class="tab" onclick="switchTab('checklist')">
+    <span class="tab-icon">🎒</span>持ち物
+  </div>
+  <div class="tab" onclick="switchTab('schedule')">
+    <span class="tab-icon">🗓</span>スケジュール
+  </div>
+  <div class="tab" onclick="switchTab('memo')">
+    <span class="tab-icon">📋</span>重要メモ
+  </div>
+  <div class="tab" onclick="switchTab('souvenir')">
+    <span class="tab-icon">🎁</span>お土産
+  </div>
+  <div class="tab" onclick="switchTab('budget')">
+    <span class="tab-icon">💴</span>費用
+  </div>
+</div>
+
+<!-- ===================== TODO ===================== -->
+<div id="todo" class="section active">
+  <div class="content">
+    <div class="section-title">🌅 出発前にやること</div>
+    <div class="card">
+      <div class="card-body">
+        <div class="edit-hint">テキストをタップで編集・長押しで削除</div>
+        <div id="todoList"></div>
+        <div class="add-row">
+          <input class="add-input" id="todoInput" type="text" placeholder="新しいTODOを追加…" maxlength="60">
+          <button class="add-btn" onclick="addTodo()">＋ 追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHECKLIST ===================== -->
+<div id="checklist" class="section">
+  <div class="content">
+    <div class="section-title">🎒 持ち物チェック</div>
+    <div class="person-tabs">
+      <div class="person-tab active" onclick="switchPerson('周吾')">👨 周吾</div>
+      <div class="person-tab" onclick="switchPerson('優希')">👩 優希</div>
+      <div class="person-tab" onclick="switchPerson('みゆ')">👧 みゆ</div>
+      <div class="person-tab" onclick="switchPerson('共通')">👨‍👩‍👧 共通</div>
+    </div>
+    <div class="card">
+      <div class="card-body">
+        <div class="progress-bar-wrap"><div class="progress-bar" id="progressBar"></div></div>
+        <div class="progress-text" id="progressText"></div>
+        <div class="edit-hint">テキストをタップで編集・長押しで削除</div>
+        <ul class="check-list" id="checkList"></ul>
+        <div class="add-row">
+          <input class="add-input" id="checkInput" type="text" placeholder="持ち物を追加…" maxlength="40">
+          <button class="add-btn" onclick="addCheckItem()">＋ 追加</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SCHEDULE ===================== -->
+<div id="schedule" class="section">
+  <div class="content">
+    <div class="section-title">🗓 スケジュール</div>
+    <div class="day-nav">
+      <div class="day-btn active" onclick="switchDay(0)">
+        <span class="day-num">19</span><span class="day-label">木・出発</span>
+      </div>
+      <div class="day-btn" onclick="switchDay(1)">
+        <span class="day-num">20</span><span class="day-label">金・体験</span>
+      </div>
+      <div class="day-btn" onclick="switchDay(2)">
+        <span class="day-num">21</span><span class="day-label">土・水族館</span>
+      </div>
+      <div class="day-btn" onclick="switchDay(3)">
+        <span class="day-num">22</span><span class="day-label">日・帰宅</span>
+      </div>
+    </div>
+    <div id="scheduleContent"></div>
+  </div>
+</div>
+
+<!-- ===================== MEMO ===================== -->
+<div id="memo" class="section">
+  <div class="content">
+    <div class="section-title">📋 重要メモ</div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">✈️</span><h2>飛行機（行き）</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>SKY 557便</strong> 予約番号：0699<br>
+          中部 16:50発 → 那覇 19:20着<br>
+          座席：<strong>21F・22G・21H</strong>（たす得）
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">✈️</span><h2>飛行機（帰り）</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>ANA 306便</strong> 予約番号：0201<br>
+          確認番号：452288523<br>
+          那覇 15:15発 → 名古屋(中部) 17:20着<br>
+          座席：<strong>10K・10J・10H</strong>（ANA VALUE7）
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">🚗</span><h2>レンタカー</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>ホリデーレンタカー那覇空港店</strong><br>
+          19日20時〜22日14時まで<br>
+          <strong style="color:var(--coral)">📞 空港到着後すぐ電話！</strong>
+        </div>
+        <a href="tel:0989174220" class="phone-btn">📞 098-917-4220</a>
+        <a href="tel:08064864024" class="phone-btn" style="margin-left:6px;">📞 080-6486-4024</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">🅿️</span><h2>セントレア駐車場</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          P1 / G棟・E棟・D棟 予定<br>
+          予約番号：<strong>015451</strong>（浜松 339す46）<br>
+          料金：¥11,800（帰りに現金払い）<br><br>
+          <span style="color:var(--coral); font-weight:600;">⚠️ ETCを抜くこと！</span><br>
+          発券機から券を取って→予約専用ゲートへ
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">🏨</span><h2>ホテル</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          <strong>マリンピアザオキナワ</strong><br>
+          和洋室（大人2名・子供1名）<br>
+          朝食無料・禁煙<br>
+          <strong style="color:var(--coral)">チェックアウト 3/22 11:00</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><span class="icon">🛋️</span><h2>空港ラウンジ</h2></div>
+      <div class="card-body">
+        <div class="info-box">
+          プレミアムラウンジ セントレア<br>
+          第1ターミナル3階（保安検査前）<br>
+          みゆのみ <strong>¥742</strong> かかる
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SOUVENIR ===================== -->
+<div id="souvenir" class="section">
+  <div class="content">
+    <div class="section-title">🎁 お土産リスト</div>
+    <div class="card">
+      <div class="card-body" id="souvenirList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BUDGET ===================== -->
+<div id="budget" class="section">
+  <div class="content">
+    <div class="section-title">💴 旅行費用</div>
+
+    <!-- Summary -->
+    <div class="budget-summary">
+      <div class="budget-card paid">
+        <div class="bc-label">✅ 支払済み</div>
+        <div class="bc-amount">¥331,940</div>
+      </div>
+      <div class="budget-card planned">
+        <div class="bc-label">📅 予定（推定）</div>
+        <div class="bc-amount">¥95,452</div>
+      </div>
+      <div class="budget-card total">
+        <div class="bc-label">🧮 合計（推定）</div>
+        <div class="bc-amount" id="totalAmount">¥427,392</div>
+      </div>
+    </div>
+
+    <!-- Paid -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">✅</span>
+        <h2>支払済み</h2>
+        <span class="badge">¥331,940</span>
+      </div>
+      <div class="card-body">
+        <table class="budget-table">
+          <thead><tr><th>カテゴリ</th><th>項目</th><th style="text-align:right">金額</th></tr></thead>
+          <tbody id="paidTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Planned -->
+    <div class="card">
+      <div class="card-header">
+        <span class="icon">📝</span>
+        <h2>現地払い予定 — 実費を入力</h2>
+      </div>
+      <div class="card-body">
+        <table class="budget-table">
+          <thead><tr><th>カテゴリ</th><th>項目</th><th style="text-align:right">予算</th><th style="text-align:right">実際</th></tr></thead>
+          <tbody id="plannedTable"></tbody>
+        </table>
+        <button class="save-btn" onclick="saveBudget()">💾 実費を保存する</button>
+        <div class="saved-notice" id="savedNotice">✅ 保存しました！</div>
+      </div>
+    </div>
+
+    <!-- Running total -->
+    <div class="card">
+      <div class="card-header"><span class="icon">📊</span><h2>集計</h2></div>
+      <div class="card-body">
+        <table class="budget-table">
+          <tbody>
+            <tr><td>支払済み</td><td style="text-align:right; font-weight:600;">¥331,940</td></tr>
+            <tr><td>現地予定（入力済み合計）</td><td style="text-align:right; font-weight:600;" id="actualTotal">¥0</td></tr>
+            <tr style="background:var(--sky)">
+              <td style="font-weight:700;">現在の合計</td>
+              <td style="text-align:right; font-weight:700; color:var(--ocean); font-size:15px;" id="runningTotal">¥331,940</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// ======================== DATA ========================
+
+const todoItems = [
+  { id: 't2', text: 'マックを買う（車内ランチ用）' },
+  { id: 't3', text: '遅くても 13:30 出発' },
+  { id: 't4', text: 'ETCを抜く！' },
+  { id: 't5', text: '空港で酔い止めを買う' },
+];
+
+const checklistData = {
+  '周吾': [
+    { id: 's1', text: 'スニーカー（はいていく）', done: false },
+    { id: 's2', text: '腕時計', done: false },
+    { id: 's3', text: '上着（アディダス）', done: false },
+    { id: 's4', text: '財布（現金・クレカ・ETC・免許・マイナンバー）', done: true },
+    { id: 's5', text: 'スマホ', done: false },
+    { id: 's6', text: 'スマホ充電器', done: false },
+    { id: 's7', text: 'モバイルバッテリー', done: true },
+    { id: 's8', text: '航空券予約情報（データ）', done: true },
+    { id: 's9', text: 'レンタカー予約情報（データ）', done: true },
+    { id: 's10', text: 'ホテル予約情報（データ）', done: true },
+    { id: 's11', text: '着替え（3日分）', done: true },
+    { id: 's12', text: '下着・靴下・ハンカチ（3日分）', done: true },
+    { id: 's13', text: '海人Tシャツ', done: true },
+    { id: 's14', text: '帽子', done: true },
+    { id: 's15', text: 'サングラス', done: true },
+    { id: 's16', text: 'クロックス', done: true },
+    { id: 's17', text: 'くすり', done: true },
+    { id: 's18', text: '折りたたみ傘', done: true },
+    { id: 's19', text: 'ダナーポーチ', done: true },
+    { id: 's20', text: 'カツジン2本', done: true },
+    { id: 's21', text: '水着', done: true },
+    { id: 's22', text: 'タオル2枚', done: true },
+    { id: 's23', text: 'シーブリーズ', done: true },
+    { id: 's24', text: '自撮り棒', done: true },
+    { id: 's25', text: 'コンタクト', done: true },
+    { id: 's26', text: 'シェーバー', done: true },
+    { id: 's27', text: '充電器', done: false },
+    { id: 's28', text: 'メガネ', done: false },
+    { id: 's29', text: '化粧水', done: false },
+    { id: 's30', text: 'アクションカム一式', done: true },
+  ],
+  '優希': [
+    { id: 'y1', text: '日焼け止め', done: true },
+    { id: 'y2', text: '財布', done: true },
+    { id: 'y3', text: '現金', done: true },
+    { id: 'y4', text: 'マイナンバー', done: true },
+    { id: 'y5', text: 'クレジットカード', done: true },
+    { id: 'y6', text: 'スマホ', done: true },
+    { id: 'y7', text: 'スマホ充電器', done: true },
+    { id: 'y8', text: 'モバイルバッテリー', done: true },
+    { id: 'y9', text: '健康保険証', done: true },
+    { id: 'y10', text: '着替え（3日分）', done: true },
+    { id: 'y11', text: '下着', done: true },
+    { id: 'y12', text: '靴下', done: true },
+    { id: 'y13', text: 'パジャマ', done: true },
+    { id: 'y14', text: 'Tシャツ', done: true },
+    { id: 'y15', text: 'ワンピース', done: true },
+    { id: 'y16', text: '上着', done: true },
+    { id: 'y17', text: '帽子', done: true },
+    { id: 'y18', text: '水着', done: true },
+    { id: 'y19', text: 'ラッシュガード', done: true },
+    { id: 'y20', text: 'サンダル', done: true },
+    { id: 'y21', text: 'スニーカー', done: true },
+    { id: 'y22', text: 'タオル', done: true },
+    { id: 'y23', text: 'バスタオル', done: true },
+    { id: 'y24', text: '歯ブラシ', done: true },
+    { id: 'y25', text: '洗面用具', done: true },
+    { id: 'y26', text: '化粧水', done: true },
+    { id: 'y27', text: '乳液', done: true },
+    { id: 'y28', text: 'メイク道具', done: true },
+    { id: 'y29', text: 'クレンジング', done: true },
+    { id: 'y30', text: 'ヘアゴム', done: true },
+    { id: 'y31', text: 'ヘアブラシ', done: true },
+    { id: 'y32', text: '常備薬', done: true },
+    { id: 'y33', text: 'バッグ', done: true },
+  ],
+  'みゆ': [
+    { id: 'm1', text: '健康保険証', done: true },
+    { id: 'm2', text: 'マイナンバー', done: true },
+    { id: 'm3', text: '着替え（多め）', done: true },
+    { id: 'm4', text: '下着', done: true },
+    { id: 'm5', text: '靴下', done: true },
+    { id: 'm6', text: 'パジャマ', done: true },
+    { id: 'm7', text: 'Tシャツ', done: true },
+    { id: 'm8', text: '短パン', done: true },
+    { id: 'm9', text: '上着', done: true },
+    { id: 'm10', text: '帽子', done: true },
+    { id: 'm11', text: '水着', done: true },
+    { id: 'm12', text: 'ラッシュガード', done: true },
+    { id: 'm13', text: 'サンダル', done: true },
+    { id: 'm14', text: 'スニーカー', done: true },
+    { id: 'm15', text: 'タオル', done: true },
+    { id: 'm16', text: 'バスタオル', done: true },
+    { id: 'm17', text: '歯ブラシ', done: true },
+    { id: 'm18', text: '日焼け止め', done: true },
+    { id: 'm19', text: '酔い止め', done: true },
+    { id: 'm20', text: 'おやつ', done: true },
+    { id: 'm21', text: '水筒', done: true },
+    { id: 'm22', text: 'おもちゃ', done: true },
+    { id: 'm23', text: 'ぺんたろう', done: true },
+  ],
+  '共通': [
+    { id: 'c1', text: '航空券QRコード（電子）', done: true },
+    { id: 'c2', text: 'ホテル予約確認（電子）', done: false },
+    { id: 'c3', text: 'レンタカー予約確認（電子）', done: false },
+    { id: 'c4', text: 'ビニール袋（濡れた服用）', done: false },
+    { id: 'c5', text: 'ジップロック', done: false },
+    { id: 'c6', text: 'ウェットティッシュ', done: false },
+    { id: 'c7', text: 'ティッシュ', done: false },
+    { id: 'c8', text: '消毒ジェル', done: false },
+    { id: 'c9', text: '絆創膏', done: false },
+    { id: 'c10', text: '虫よけ', done: false },
+    { id: 'c11', text: '折りたたみ傘', done: true },
+  ]
+};
+
+const scheduleData = [
+  // 3/19
+  [
+    { time: '9:45', desc: '保育園 卒園式', note: '11:30 終了予定', highlight: true },
+    { time: '12:00', desc: '高丘 自宅を出発', note: 'マック買って車内で昼食 ⚠️ 遅くても13:30出発！' },
+    { time: '14:00', desc: 'セントレア到着 → 駐車場P1へ', note: '予約番号 015451 / 浜松 339す46\nP1の発券機で券を取り → 予約専用ゲートへ差込OK' },
+    { time: '15:30', desc: '空港ラウンジで休憩', note: '第1ターミナル3階「プレミアムラウンジ セントレア」\n保安検査前 ※みゆのみ¥742', highlight: false },
+    { time: '16:00', desc: '搭乗手続き・保安検査へ' },
+    { time: '16:50', desc: '中部 発 ✈️ SKY 557便', note: '座席：21F・22G・21H', highlight: true },
+    { time: '19:20', desc: '那覇空港 到着' },
+    { time: '19:30', desc: '🚗 レンタカー会社へ電話', note: '098-917-4220 / 080-6486-4024\nチャイルドシート代 ¥520', highlight: true },
+    { time: '20:00', desc: 'レンタカー受取 → ETCを差す！' },
+    { time: '22:30', desc: 'マリンピアザオキナワ チェックイン 🏨', highlight: true },
+  ],
+  // 3/20
+  [
+    { time: '7:00', desc: 'ホテルで朝食（無料）' },
+    { time: '8:30', desc: 'モトブ元気村へ出発（車で約10分）' },
+    { time: '10:00', desc: '🐠 コーラルビュークルージング（3名）', highlight: true },
+    { time: '11:00', desc: '🎨 シーサー絵付け体験（ママ・みゆ） & うみがめ絵付け（パパ）', highlight: true },
+    { time: '12:00', desc: '🍜 きしもと食堂（八重岳店）で沖縄そば', note: 'ホテルランチから変更' },
+    { time: '13:00', desc: '自由時間（プール等）' },
+    { time: '15:30', desc: '🧺 もぐもぐピクニック（3名）', highlight: true },
+    { time: '17:30', desc: '🍴 美ら海太郎（夕食・席予約済）', highlight: true },
+  ],
+  // 3/21
+  [
+    { time: '7:00', desc: 'ホテルで朝食（無料）' },
+    { time: '9:00', desc: '🐋 沖縄美ら海水族館 入館', note: '駐車場はP7・P8（立体）が近い', highlight: true },
+    { time: '12:00', desc: '🍽 美ら海内レストランでランチ' },
+    { time: '13:00', desc: '☀️【晴れ】エメラルドビーチへ（徒歩3分）', note: '砂浜遊び・散策（1時間）' },
+    { time: '14:00', desc: '☀️【晴れ】備瀬フクギ並木（車5分）', note: '水牛車 毎時15分・45分発 〜約25分' },
+    { time: '13:00', desc: '🌧【雨】ナゴパイナップルパーク（車20分）', note: '屋内施設' },
+    { time: '17:00', desc: '🐷 夕食 アグー（3名）', highlight: true },
+  ],
+  // 3/22
+  [
+    { time: '7:00', desc: 'ホテルで朝食（無料）' },
+    { time: '9:00', desc: 'マリンピアザオキナワ チェックアウト', note: '⚠️ 11:00までに退室', highlight: true },
+    { time: '11:00', desc: '🛍 うみかじテラスでランチ＆お土産' },
+    { time: '13:30', desc: '🚗 レンタカー返却', note: '⚠️ 返却期限 14:00', highlight: true },
+    { time: '15:15', desc: '那覇 発 ✈️ ANA 306便', note: '座席：10K・10J・10H', highlight: true },
+    { time: '17:20', desc: '中部国際空港 到着' },
+    { time: '17:40', desc: 'セントレア駐車場 出発', note: '駐車料金 ¥11,800 を現金払い' },
+    { time: '19:30', desc: '途中SAで夕食 → 高丘 帰宅 🏠' },
+  ]
+];
+
+const souvenirList = [
+  { id: 'sv1', text: 'おとなりさん' },
+  { id: 'sv2', text: 'ゆき職場（パート）' },
+  { id: 'sv3', text: 'ゆき職場（社員）' },
+  { id: 'sv4', text: '周吾職場（社員）' },
+  { id: 'sv5', text: '周吾職場（つぼいさん）' },
+  { id: 'sv6', text: 'ゆきおばあちゃん家' },
+  { id: 'sv7', text: '周吾実家' },
+];
+
+const paidItems = [
+  { cat: '交通費', name: '航空券（SKY557行き＋ANA306帰り）3名', amount: 200120 },
+  { cat: '宿泊', name: 'マリンピアザオキナワ 3泊（朝食込）', amount: 88320 },
+  { cat: 'レンタカー', name: 'ホリデーレンタカー 3泊4日', amount: 19600 },
+  { cat: 'アクティビティ', name: 'コーラルビュークルージング（3名）', amount: 6200 },
+  { cat: 'アクティビティ', name: 'ペアシーサー絵付け（ママ＋みゆ）', amount: 3200 },
+  { cat: 'アクティビティ', name: 'うみがめ絵付け（パパ）', amount: 2500 },
+  { cat: 'アクティビティ', name: 'もぐもぐピクニック（3名）', amount: 12000 },
+];
+
+const plannedItems = [
+  { id: 'p1', cat: '交通費', name: 'セントレア駐車場P1（帰りに現金）', budget: 11800 },
+  { id: 'p2', cat: 'レンタカー', name: 'チャイルドシートレンタル', budget: 520 },
+  { id: 'p3', cat: 'レンタカー', name: 'ETC・高速代', budget: 2000 },
+  { id: 'p4', cat: 'レンタカー', name: 'ガソリン代', budget: 3000 },
+  { id: 'p5', cat: 'アクティビティ', name: '美ら海水族館（大人×2）', budget: 4360 },
+  { id: 'p6', cat: 'アクティビティ', name: '美ら海水族館（小学生×1）', budget: 1030 },
+  { id: 'p7', cat: 'アクティビティ', name: '備瀬フクギ並木 水牛車', budget: 3200 },
+  { id: 'p8', cat: '飲食', name: '3/19 機内・空港食（夕食）', budget: 3000 },
+  { id: 'p9', cat: '飲食', name: '3/20 きしもと食堂', budget: 3000 },
+  { id: 'p10', cat: '飲食', name: '3/20 美ら海太郎（夕食）', budget: 8000 },
+  { id: 'p11', cat: '飲食', name: '3/21 美ら海内レストラン（ランチ）', budget: 4000 },
+  { id: 'p12', cat: '飲食', name: '3/21 夕食 アグー', budget: 10000 },
+  { id: 'p13', cat: '飲食', name: '3/22 うみかじテラス（ランチ＋お土産）', budget: 4000 },
+  { id: 'p14', cat: '飲食', name: '3/22 帰路SA 夕食', budget: 3000 },
+  { id: 'p15', cat: '飲食', name: '現地 カフェ・おやつ等', budget: 5000 },
+  { id: 'p16', cat: 'ラウンジ', name: 'プレミアムラウンジ（みゆ）', budget: 742 },
+  { id: 'p17', cat: 'お土産', name: '職場・知人・実家向け（7箇所）', budget: 15000 },
+  { id: 'p18', cat: 'お土産', name: '個人購入', budget: 5000 },
+
+  { id: 'p20', cat: '雑費', name: '酔い止め（空港）', budget: 800 },
+  { id: 'p21', cat: '雑費', name: 'マック（出発前昼食）', budget: 1500 },
+  { id: 'p22', cat: '雑費', name: '現地 日用品・消耗品等', budget: 3000 },
+];
+
+// ======================== STATE ========================
+let state = {
+  todos: {},
+  todoOrder: null,      // カスタム順序・追加項目を保存
+  checks: {},
+  customChecks: {},     // 追加した持ち物 { '周吾': [{id,text},...], ... }
+  souvenirs: {},
+  actuals: {},
+  activePerson: '周吾',
+  activeDay: 0,
+};
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem('okinawa2026');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      state = { ...state, ...parsed };
+    }
+  } catch(e) {}
+}
+
+function saveState() {
+  try {
+    localStorage.setItem('okinawa2026', JSON.stringify(state));
+  } catch(e) {}
+}
+
+// ======================== INIT ========================
+
+// TODO: 表示順管理（削除・追加を state.todoOrder で管理）
+function getTodoList() {
+  if (state.todoOrder) return state.todoOrder;
+  return todoItems.map(i => ({ id: i.id, text: i.text }));
+}
+
+function initTodos() {
+  const list = document.getElementById('todoList');
+  list.innerHTML = '';
+  const items = getTodoList();
+
+  items.forEach((item, idx) => {
+    const checked = state.todos[item.id] || false;
+    const el = document.createElement('div');
+    el.className = 'todo-item' + (checked ? ' checked' : '');
+    el.dataset.idx = idx;
+
+    el.innerHTML = `
+      <div class="todo-checkbox" data-id="${item.id}">${checked ? '✓' : ''}</div>
+      <span class="todo-text" data-id="${item.id}" contenteditable="false">${item.text}</span>
+      <button class="del-btn" data-idx="${idx}" title="削除">✕</button>
+    `;
+
+    // チェック
+    el.querySelector('.todo-checkbox').onclick = (e) => {
+      e.stopPropagation();
+      const id = e.currentTarget.dataset.id;
+      state.todos[id] = !state.todos[id];
+      saveState(); initTodos();
+    };
+
+    // テキスト編集（タップで編集開始）
+    const textEl = el.querySelector('.todo-text');
+    textEl.onclick = (e) => {
+      e.stopPropagation();
+      textEl.contentEditable = 'true';
+      textEl.focus();
+    };
+    textEl.onblur = () => {
+      textEl.contentEditable = 'false';
+      const newText = textEl.textContent.trim();
+      if (newText) {
+        const order = getTodoList();
+        order[idx].text = newText;
+        state.todoOrder = order;
+        saveState();
+      } else {
+        initTodos();
+      }
+    };
+    textEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); textEl.blur(); } };
+
+    // 削除（長押し or ✕ボタン）
+    let pressTimer;
+    el.onpointerdown = () => { pressTimer = setTimeout(() => deleteTodo(idx), 600); };
+    el.onpointerup = () => clearTimeout(pressTimer);
+    el.onpointerleave = () => clearTimeout(pressTimer);
+    el.querySelector('.del-btn').onclick = (e) => { e.stopPropagation(); deleteTodo(idx); };
+
+    list.appendChild(el);
+  });
+}
+
+function deleteTodo(idx) {
+  const order = getTodoList();
+  if (!confirm(`「${order[idx].text}」を削除しますか？`)) return;
+  order.splice(idx, 1);
+  state.todoOrder = order;
+  saveState(); initTodos();
+}
+
+function addTodo() {
+  const input = document.getElementById('todoInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const order = getTodoList();
+  const newId = 'tu_' + Date.now();
+  order.push({ id: newId, text });
+  state.todoOrder = order;
+  state.todos[newId] = false;
+  input.value = '';
+  saveState(); initTodos();
+}
+
+// Enterキーで追加
+document.addEventListener('DOMContentLoaded', () => {
+  document.getElementById('todoInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addTodo();
+  });
+  document.getElementById('checkInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') addCheckItem();
+  });
+});
+
+function initChecklist() {
+  const person = state.activePerson;
+  const baseItems = checklistData[person];
+  const customItems = (state.customChecks[person] || []);
+  const allItems = [...baseItems, ...customItems];
+
+  const list = document.getElementById('checkList');
+  list.innerHTML = '';
+
+  allItems.forEach((item, idx) => {
+    const isCustom = idx >= baseItems.length;
+    const saved = state.checks[item.id];
+    const isDone = saved !== undefined ? saved : item.done;
+    const li = document.createElement('li');
+    li.className = 'check-item' + (isDone ? ' done' : '');
+
+    li.innerHTML = `
+      <div class="check-box" data-id="${item.id}">${isDone ? '✓' : ''}</div>
+      <span class="check-label" data-id="${item.id}" contenteditable="false">${item.text}</span>
+      <button class="del-btn" data-idx="${idx}" data-custom="${isCustom}" title="削除">✕</button>
+    `;
+
+    // チェック
+    li.querySelector('.check-box').onclick = (e) => {
+      e.stopPropagation();
+      state.checks[item.id] = !isDone;
+      saveState(); initChecklist();
+    };
+
+    // テキスト編集（タップで編集、カスタム項目のみ）
+    const labelEl = li.querySelector('.check-label');
+    if (isCustom) {
+      labelEl.onclick = (e) => {
+        e.stopPropagation();
+        labelEl.contentEditable = 'true';
+        labelEl.focus();
+      };
+      labelEl.onblur = () => {
+        labelEl.contentEditable = 'false';
+        const newText = labelEl.textContent.trim();
+        if (newText) {
+          const ci = idx - baseItems.length;
+          state.customChecks[person][ci].text = newText;
+          saveState();
+        } else { initChecklist(); }
+      };
+      labelEl.onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); labelEl.blur(); } };
+    }
+
+    // 削除
+    let pressTimer;
+    li.onpointerdown = () => { pressTimer = setTimeout(() => deleteCheckItem(idx, isCustom, baseItems.length), 600); };
+    li.onpointerup = () => clearTimeout(pressTimer);
+    li.onpointerleave = () => clearTimeout(pressTimer);
+    li.querySelector('.del-btn').onclick = (e) => {
+      e.stopPropagation();
+      deleteCheckItem(idx, isCustom, baseItems.length);
+    };
+
+    list.appendChild(li);
+  });
+
+  // progress
+  const doneCount = allItems.filter(item => {
+    const s = state.checks[item.id];
+    return s !== undefined ? s : item.done;
+  }).length;
+  const total = allItems.length;
+  const pct = total ? Math.round(doneCount / total * 100) : 0;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressText').textContent = `${doneCount} / ${total} 完了（${pct}%）`;
+}
+
+function deleteCheckItem(idx, isCustom, baseLen) {
+  const person = state.activePerson;
+  const allItems = [...checklistData[person], ...(state.customChecks[person] || [])];
+  const item = allItems[idx];
+  if (!confirm(`「${item.text}」を削除しますか？`)) return;
+  if (isCustom) {
+    const ci = idx - baseLen;
+    state.customChecks[person].splice(ci, 1);
+  } else {
+    // ベース項目はchecklistDataから除去できないのでstateで管理
+    if (!state.deletedChecks) state.deletedChecks = {};
+    if (!state.deletedChecks[person]) state.deletedChecks[person] = [];
+    state.deletedChecks[person].push(item.id);
+    // checklistDataから実際に除去
+    const i = checklistData[person].findIndex(x => x.id === item.id);
+    if (i !== -1) checklistData[person].splice(i, 1);
+  }
+  saveState(); initChecklist();
+}
+
+function addCheckItem() {
+  const input = document.getElementById('checkInput');
+  const text = input.value.trim();
+  if (!text) return;
+  const person = state.activePerson;
+  if (!state.customChecks[person]) state.customChecks[person] = [];
+  const newId = 'ck_' + Date.now();
+  state.customChecks[person].push({ id: newId, text, done: false });
+  state.checks[newId] = false;
+  input.value = '';
+  saveState(); initChecklist();
+}
+
+function initSchedule() {
+  const day = state.activeDay;
+  const items = scheduleData[day];
+  const container = document.getElementById('scheduleContent');
+  container.innerHTML = '<div class="timeline">' +
+    items.map(item => `
+      <div class="timeline-item ${item.highlight ? 'highlight' : ''}">
+        <div class="time-tag">${item.time}</div>
+        <div class="time-desc">${item.desc}</div>
+        ${item.note ? `<div class="time-note">${item.note.replace(/\n/g,'<br>')}</div>` : ''}
+      </div>
+    `).join('') + '</div>';
+}
+
+function initSouvenir() {
+  const container = document.getElementById('souvenirList');
+  container.innerHTML = '';
+  souvenirList.forEach(item => {
+    const done = state.souvenirs[item.id] || false;
+    const el = document.createElement('div');
+    el.className = 'souvenir-item' + (done ? ' done' : '');
+    el.innerHTML = `
+      <div class="check-box">${done ? '✓' : ''}</div>
+      <span class="souvenir-name">${item.text}</span>
+      <span style="font-size:18px">${done ? '✅' : '🎁'}</span>
+    `;
+    el.onclick = () => {
+      state.souvenirs[item.id] = !done;
+      saveState();
+      initSouvenir();
+    };
+    container.appendChild(el);
+  });
+}
+
+function initBudget() {
+  // Paid table
+  const paidTbody = document.getElementById('paidTable');
+  paidTbody.innerHTML = paidItems.map(item => `
+    <tr>
+      <td><span class="cat-badge cat-${item.cat}">${item.cat}</span></td>
+      <td style="font-size:11px">${item.name}</td>
+      <td style="text-align:right; font-weight:600;">¥${item.amount.toLocaleString()}</td>
+    </tr>
+  `).join('');
+
+  // Planned table
+  const planTbody = document.getElementById('plannedTable');
+  planTbody.innerHTML = plannedItems.map(item => {
+    const actual = state.actuals[item.id] || '';
+    return `
+      <tr>
+        <td><span class="cat-badge cat-${item.cat}">${item.cat}</span></td>
+        <td style="font-size:11px">${item.name}</td>
+        <td style="text-align:right; color:var(--text-muted);">¥${item.budget.toLocaleString()}</td>
+        <td style="text-align:right;">
+          <input class="actual-input" type="number" id="act_${item.id}" 
+            value="${actual}" placeholder="金額" min="0">
+        </td>
+      </tr>
+    `;
+  }).join('');
+
+  updateRunningTotal();
+}
+
+function saveBudget() {
+  plannedItems.forEach(item => {
+    const el = document.getElementById('act_' + item.id);
+    if (el && el.value !== '') {
+      state.actuals[item.id] = el.value;
+    }
+  });
+  saveState();
+  updateRunningTotal();
+
+  const notice = document.getElementById('savedNotice');
+  notice.classList.add('show');
+  setTimeout(() => notice.classList.remove('show'), 2000);
+}
+
+function updateRunningTotal() {
+  let actualSum = 0;
+  plannedItems.forEach(item => {
+    const val = parseFloat(state.actuals[item.id] || 0);
+    if (!isNaN(val)) actualSum += val;
+  });
+  const running = 331940 + actualSum;
+  document.getElementById('actualTotal').textContent = '¥' + actualSum.toLocaleString();
+  document.getElementById('runningTotal').textContent = '¥' + running.toLocaleString();
+}
+
+// ======================== TABS ========================
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(tab).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+function switchPerson(person) {
+  state.activePerson = person;
+  document.querySelectorAll('.person-tab').forEach(t => {
+    t.classList.toggle('active', t.textContent.includes(person));
+  });
+  initChecklist();
+}
+
+function switchDay(day) {
+  state.activeDay = day;
+  document.querySelectorAll('.day-btn').forEach((b, i) => {
+    b.classList.toggle('active', i === day);
+  });
+  initSchedule();
+}
+
+// ======================== BOOT ========================
+loadState();
+initTodos();
+initChecklist();
+initSchedule();
+initSouvenir();
+initBudget();
+</script>
+</body>
+</html>
